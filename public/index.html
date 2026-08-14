@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deshmukh Technologies</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <span class="brand">Deshmukh<span class="brand-accent">Technologies</span></span>
+        <a class="nav-link" href="/api/health" target="_blank" rel="noopener">Status</a>
+      </nav>
+      <div class="hero-content">
+        <p class="eyebrow">Engineering partner</p>
+        <h1>We build reliable software and data platforms.</h1>
+        <p class="lede">
+          From cloud foundations to applied AI, Deshmukh Technologies helps teams
+          ship dependable products faster.
+        </p>
+        <a class="cta" href="#services">Explore our services</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="services" class="services">
+        <h2>Services</h2>
+        <p class="section-sub">Loaded live from the <code>/api/services</code> endpoint.</p>
+        <div id="services-grid" class="grid" aria-live="polite">
+          <p class="loading">Loading services…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; <span id="year"></span> Deshmukh Technologies</span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
