@@ -1,0 +1,56 @@
+import { Check } from "lucide-react";
+import { Counter } from "@/components/animations/Counter";
+import { Reveal } from "@/components/animations/Reveal";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TeamGraphic } from "@/components/visuals/TeamGraphic";
+import { aboutHighlights, stats } from "@/lib/data";
+
+export function About() {
+  return (
+    <Section id="about" tone="white">
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+        <Reveal>
+          <SectionHeading
+            eyebrow="About the studio"
+            title="Technology That Moves Your Business Forward"
+            description="Deshmukh Technologies helps startups, small businesses, and enterprises transform their ideas and business processes through modern technology. We partner closely with operators and product teams so the software we ship becomes a durable advantage — not another disconnected tool."
+          />
+          <ul className="mt-8 space-y-4">
+            {aboutHighlights.map((item) => (
+              <li key={item.title} className="flex gap-3">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan/15 text-navy">
+                  <Check className="h-3.5 w-3.5" />
+                </span>
+                <div>
+                  <p className="font-semibold text-ink">{item.title}</p>
+                  <p className="mt-1 text-sm leading-6 text-muted">
+                    {item.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={120} className="relative">
+          <div className="overflow-hidden rounded-[2rem] border border-mist shadow-[0_30px_80px_-40px_rgba(6,16,31,0.45)]">
+            <TeamGraphic />
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((stat, index) => (
+          <Reveal key={stat.label} delay={index * 80}>
+            <div className="rounded-3xl border border-mist bg-ice px-5 py-7 text-center">
+              <p className="font-display text-3xl font-semibold text-navy sm:text-4xl">
+                <Counter value={stat.value} suffix={stat.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-muted">{stat.label}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
