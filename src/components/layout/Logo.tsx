@@ -1,5 +1,17 @@
 import { cn } from "@/lib/utils";
 
+function Mark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M9.5 6.5h14.2C31.6 6.5 38 13.2 38 21.2S31.6 36 23.7 36H9.5V6.5Zm8.2 7.2v14.6h5.7c4.7 0 8.2-3.2 8.2-7.3s-3.5-7.3-8.2-7.3h-5.7Z"
+      />
+    </svg>
+  );
+}
+
 export function Logo({
   className,
   inverted = false,
@@ -12,16 +24,11 @@ export function Logo({
       <span
         className={cn(
           "relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl",
-          inverted ? "bg-white/10 ring-1 ring-cyan/30" : "bg-navy",
+          inverted ? "bg-white/10 text-cyan ring-1 ring-cyan/35" : "bg-navy text-cyan",
         )}
         aria-hidden="true"
       >
-        <svg viewBox="0 0 40 40" className="h-7 w-7">
-          <path
-            d="M11 10h10.5c5.2 0 8.5 3.1 8.5 7.6 0 2.8-1.4 5.1-3.7 6.4L32 30h-5.4l-5.3-5.8H16V30h-5V10zm5 4.2v6.4h5.2c2.6 0 4.1-1.4 4.1-3.2s-1.5-3.2-4.1-3.2H16z"
-            fill={inverted ? "#22d3ee" : "#22d3ee"}
-          />
-        </svg>
+        <Mark className="h-[22px] w-[22px]" />
       </span>
       <span className="leading-none">
         <span
