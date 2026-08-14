@@ -25,6 +25,8 @@ npm run lint
 npm run build
 ```
 
+Cloud Agent environments install with `npm ci` and start the Next.js dev server from `.cursor/environment.json`.
+
 ## Replace later
 
 - `src/lib/data.ts` — company details, services, projects, and testimonials
