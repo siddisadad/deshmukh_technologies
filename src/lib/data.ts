@@ -5,7 +5,7 @@ export const company = {
   founder: "Sadad Siddi",
   tagline: "Transforming Ideas Into Powerful Digital Solutions",
   url: "https://deshmukhtechnologies.com",
-  phone: "",
+  phone: "+91 98811 56655",
   email: "admin@deshmukhtechnologies.com",
   founderEmail: "siddisadadhusen@gmail.com",
   address: "Degloor, Nanded, Maharashtra, India",

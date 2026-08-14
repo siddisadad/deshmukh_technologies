@@ -73,6 +73,7 @@ const jsonLd = {
   legalName: company.legalName,
   url: company.url,
   email: company.email,
+  telephone: company.phone,
   founder: {
     "@type": "Person",
     name: company.founder,

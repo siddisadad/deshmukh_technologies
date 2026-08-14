@@ -28,7 +28,7 @@ export function CTA() {
           </Button>
         </div>
         <p className="mt-6 text-sm text-white/45">
-          {company.founder} · {company.email}
+          {company.founder} · {company.phone}
         </p>
       </Container>
     </section>

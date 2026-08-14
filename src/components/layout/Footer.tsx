@@ -3,6 +3,7 @@ import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Container } from "@/components/ui/Container";
 import { company, footerColumns } from "@/lib/data";
+import { formatPhoneHref } from "@/lib/utils";
 
 export function Footer() {
   return (
@@ -20,6 +21,12 @@ export function Footer() {
               Founded by {company.founder}
             </p>
             <p className="mt-1 text-sm text-white/45">{company.address}</p>
+            <a
+              href={formatPhoneHref(company.phone)}
+              className="mt-1 block text-sm text-white/45 hover:text-cyan"
+            >
+              {company.phone}
+            </a>
             <div className="mt-6">
               <SocialLinks inverted />
             </div>
