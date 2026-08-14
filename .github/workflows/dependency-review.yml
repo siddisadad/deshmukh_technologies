@@ -2,6 +2,9 @@ name: Dependency review
 
 on:
   pull_request:
+    paths:
+      - package.json
+      - package-lock.json
 
 permissions:
   contents: read
@@ -11,12 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Dependency review
-        continue-on-error: true
-        uses: actions/dependency-review-action@v4
-      - name: Enablement note
-        run: |
-          echo "This check is non-blocking until GitHub Dependency graph is enabled at"
-          echo "https://github.com/${{ github.repository }}/settings/security_analysis"
-          echo "CI already runs npm audit --audit-level=high as the hard dependency gate."
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Lockfile audit
+        run: npm audit --package-lock-only --audit-level=high
