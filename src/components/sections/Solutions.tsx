@@ -8,15 +8,15 @@ export function Solutions({ heading = true }: { heading?: boolean }) {
   return (
     <Section id="solutions" tone="white">
       {heading ? (
-      <Reveal>
-        <SectionHeading
-          align="center"
-          eyebrow="Platforms & products"
-          title="Solutions Built Around Your Business"
-          description="Proven product patterns, engineered to match the workflows, data, and growth path of your organization."
-          className="mb-12 lg:mb-16"
-        />
-      </Reveal>
+        <Reveal>
+          <SectionHeading
+            align="center"
+            eyebrow="Platforms & products"
+            title="Solutions Built Around Your Business"
+            description="Proven product patterns, engineered to match the workflows, data, and growth path of your organization."
+            className="mb-12 lg:mb-16"
+          />
+        </Reveal>
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {solutions.map((solution, index) => (

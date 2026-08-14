@@ -16,14 +16,12 @@ type ButtonProps = {
 const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
     "bg-cyan text-navy shadow-[0_10px_30px_-12px_rgba(34,211,238,0.7)] hover:bg-cyan-bright",
-  secondary:
-    "bg-white text-navy hover:bg-ice",
+  secondary: "bg-white text-navy hover:bg-ice",
   outline:
     "border border-white/20 bg-white/5 text-white hover:border-cyan/50 hover:bg-white/10",
   light:
     "bg-navy text-white hover:bg-navy-700 shadow-[0_12px_28px_-16px_rgba(6,16,31,0.55)]",
-  ghost:
-    "text-cyan hover:text-cyan-bright",
+  ghost: "text-cyan hover:text-cyan-bright",
 };
 
 const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
@@ -52,15 +50,29 @@ export function Button({
   );
 
   if (href) {
+    const isInternal = href.startsWith("/") && !href.startsWith("//");
+    if (isInternal) {
+      return (
+        <Link
+          href={href}
+          className={classes}
+          aria-label={ariaLabel}
+          onClick={onClick}
+        >
+          {children}
+        </Link>
+      );
+    }
+
     return (
-      <Link
+      <a
         href={href}
         className={classes}
         aria-label={ariaLabel}
         onClick={onClick}
       >
         {children}
-      </Link>
+      </a>
     );
   }
 

@@ -4,12 +4,12 @@ export const company = {
   shortName: "Deshmukh",
   founder: "Sadad Siddi",
   tagline: "Transforming Ideas Into Powerful Digital Solutions",
-  url: "https://deshmukhtechnologies.com",
   phone: "+91 98811 56655",
   email: "admin@deshmukhtechnologies.com",
   founderEmail: "siddisadadhusen@gmail.com",
   address: "Degloor, Nanded, Maharashtra, India",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Degloor%20Nanded%20Maharashtra%20India",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Degloor%20Nanded%20Maharashtra%20India",
   hours: "Monday – Friday, 9:00 AM – 7:00 PM IST",
   socials: [
     {
@@ -44,9 +44,9 @@ export const aboutHighlights = [
       "Every product is shaped around measurable outcomes, not technology for its own sake.",
   },
   {
-    title: "Experienced development team",
+    title: "Founder-led engineering",
     description:
-      "Senior engineers, designers, and architects who have shipped production systems at scale.",
+      "Founder-led engineering with specialists engaged when a project needs extra depth.",
   },
   {
     title: "Modern technology stack",
@@ -65,11 +65,26 @@ export const aboutHighlights = [
   },
 ] as const;
 
-export const stats = [
-  { value: 10, suffix: "+", label: "Years Experience" },
-  { value: 100, suffix: "+", label: "Projects" },
-  { value: 50, suffix: "+", label: "Happy Clients" },
-  { value: 24, suffix: "/7", label: "Support" },
+export const capabilities = [
+  {
+    title: "Founder-led",
+    description:
+      "Work directly with the person designing and building your product.",
+  },
+  {
+    title: "End-to-end",
+    description: "Discovery, design, engineering, launch, and ongoing support.",
+  },
+  {
+    title: "Modern stack",
+    description:
+      "Web, mobile, cloud, and automation tools chosen for longevity.",
+  },
+  {
+    title: "India-based",
+    description:
+      "A Degloor studio serving teams across India and remote partners.",
+  },
 ] as const;
 
 export const services = [
@@ -280,8 +295,7 @@ export const processSteps = [
   {
     number: "01",
     title: "Discover",
-    description:
-      "Understand your business, goals, users, and requirements.",
+    description: "Understand your business, goals, users, and requirements.",
   },
   {
     number: "02",
@@ -311,11 +325,11 @@ export const projects = [
     description:
       "Centralized business management solution with analytics and automation.",
     summary:
-      "A unified operations platform that replaced disconnected spreadsheets and departmental tools with live dashboards, approval workflows, and automated reporting.",
+      "A representative operations platform that unifies live dashboards, approval workflows, and automated reporting in place of disconnected departmental tools.",
     challenge:
-      "Leadership had no single view of pipeline, delivery, and finance. Teams spent hours reconciling data across tools that could not talk to each other.",
+      "Leadership often has no single view of pipeline, delivery, and finance. Teams spend hours reconciling data across tools that cannot talk to each other.",
     outcome:
-      "Operations cycle time dropped, reporting became automatic, and managers gained a trusted daily picture of the business.",
+      "Designed so managers share one daily picture of the business, with reporting produced from the same records operations already use.",
     technologies: ["Next.js", "Node.js", "PostgreSQL", "AWS"],
     accent: "cyan",
     visual: "dashboard",
@@ -327,11 +341,11 @@ export const projects = [
     description:
       "Scalable online shopping platform with secure payments and modern UX.",
     summary:
-      "A high-conversion storefront and admin suite built for catalog growth, regional pricing, and dependable checkout.",
+      "A representative storefront and admin suite designed for catalog growth, regional pricing, and dependable checkout.",
     challenge:
-      "The existing site struggled under traffic spikes and offered a checkout experience that lost customers on mobile.",
+      "Many existing sites struggle under traffic spikes and lose customers on a checkout that was never designed for mobile.",
     outcome:
-      "Faster pages, a streamlined checkout, and infrastructure that stays stable during campaign peaks.",
+      "Designed around fast pages, a streamlined checkout, and infrastructure that can stay stable during campaign peaks.",
     technologies: ["React", "Node.js", "MongoDB", "Stripe", "Docker"],
     accent: "blue",
     visual: "commerce",
@@ -343,11 +357,11 @@ export const projects = [
     description:
       "Digital platform for appointments, records, and operational management.",
     summary:
-      "A clinic operations system covering scheduling, patient records, and staff coordination with privacy-first access controls.",
+      "A representative clinic operations system covering scheduling, records, and staff coordination with privacy-first access controls.",
     challenge:
-      "Front-desk teams managed appointments by phone and paper, creating delays and incomplete records.",
+      "Front-desk teams that manage appointments by phone and paper create delays and incomplete records.",
     outcome:
-      "Patients book in minutes, clinicians see complete histories, and administrators track utilization in real time.",
+      "Designed so patients can book without a phone queue, clinicians see a complete history, and administrators can review utilization.",
     technologies: ["React", "Java", "Spring Boot", "PostgreSQL", "Azure"],
     accent: "teal",
     visual: "health",
@@ -359,11 +373,11 @@ export const projects = [
     description:
       "Integrated ERP platform for inventory, production, sales, and reporting.",
     summary:
-      "An ERP built around the realities of production floors — materials, work orders, quality checks, and dispatch in one system.",
+      "A representative ERP shaped around production floors — materials, work orders, quality checks, and dispatch in one system.",
     challenge:
-      "Inventory drift and disconnected production planning caused missed delivery windows and excess stock.",
+      "Inventory drift and disconnected production planning typically cause missed delivery windows and excess stock.",
     outcome:
-      "Live inventory accuracy, clearer production sequencing, and reports that finance and operations both trust.",
+      "Designed for live inventory, clearer production sequencing, and reports that finance and operations can share.",
     technologies: ["Java", "Spring Boot", "MySQL", "React", "Docker"],
     accent: "indigo",
     visual: "erp",
@@ -375,41 +389,14 @@ export const projects = [
     description:
       "Intelligent chatbot and automation system for customer service.",
     summary:
-      "An AI-assisted support layer that resolves routine questions, routes complex cases, and gives agents full conversation context.",
+      "A representative AI-assisted support layer that can resolve routine questions, route complex cases, and give agents conversation context.",
     challenge:
-      "Support volume grew faster than the team, and customers waited too long for answers to repeat questions.",
+      "Support volume often grows faster than the team, and customers wait too long for answers to repeat questions.",
     outcome:
-      "First-response times improved dramatically while agents focused on the conversations that need a human.",
+      "Designed so routine questions can be handled automatically while agents focus on conversations that need a person.",
     technologies: ["Python", "React", "Node.js", "PostgreSQL", "AWS"],
     accent: "violet",
     visual: "ai",
-  },
-] as const;
-
-export const testimonials = [
-  {
-    name: "Priya Nair",
-    role: "Operations Director",
-    company: "Northpeak Manufacturing",
-    quote:
-      "Deshmukh Technologies rebuilt our operations stack with a level of care we had not seen from previous vendors. The platform is clear, fast, and the team stayed with us well after launch.",
-    initials: "PN",
-  },
-  {
-    name: "James Okonkwo",
-    role: "Founder",
-    company: "Helio Retail",
-    quote:
-      "They treated our storefront like a product, not a brochure. Conversion improved, checkout became reliable on mobile, and we finally have an admin experience the team enjoys using.",
-    initials: "JO",
-  },
-  {
-    name: "Dr. Amira Hassan",
-    role: "Chief Operating Officer",
-    company: "Lumen Health Group",
-    quote:
-      "Security and usability were never in conflict. Our clinicians adopted the new system quickly, and patients notice how much simpler scheduling has become.",
-    initials: "AH",
   },
 ] as const;
 
@@ -417,74 +404,8 @@ export const team = [
   {
     name: "Sadad Siddi",
     role: "Founder & Managing Director",
-    bio: "Full-stack engineer leading client strategy and delivery. Builds scalable web and enterprise systems across Java, Spring Boot, React, and AWS.",
+    bio: "Full-stack engineer leading client strategy and delivery. Builds web and enterprise systems across Java, Spring Boot, React, and AWS.",
     initials: "SS",
-  },
-  {
-    name: "Elena Voss",
-    role: "Head of Engineering",
-    bio: "Owns architecture quality, delivery standards, and the technical health of every product we ship.",
-    initials: "EV",
-  },
-  {
-    name: "Rohan Mehta",
-    role: "Product Design Lead",
-    bio: "Shapes the interfaces and design systems that make complex software feel simple.",
-    initials: "RM",
-  },
-  {
-    name: "Sofia Alvarez",
-    role: "Cloud & DevOps Lead",
-    bio: "Builds the infrastructure, pipelines, and observability that keep products reliable.",
-    initials: "SA",
-  },
-] as const;
-
-export const careers = [
-  {
-    title: "Senior Full-Stack Engineer",
-    type: "Full-time · Remote / Hybrid",
-    summary:
-      "Design and ship production applications across React, Node.js, and cloud services.",
-  },
-  {
-    title: "Product Designer",
-    type: "Full-time · Hybrid",
-    summary:
-      "Lead UX research, interface design, and design-system work for enterprise products.",
-  },
-  {
-    title: "AI Engineer",
-    type: "Full-time · Remote",
-    summary:
-      "Build applied AI features, retrieval workflows, and automation that create measurable value.",
-  },
-] as const;
-
-export const posts = [
-  {
-    slug: "architecture-that-grows-with-you",
-    title: "Architecture That Grows With You",
-    excerpt:
-      "How we design software so the first release is solid and the tenth release is still a pleasure to change.",
-    date: "March 12, 2026",
-    category: "Engineering",
-  },
-  {
-    slug: "from-process-to-product",
-    title: "From Process to Product",
-    excerpt:
-      "A practical look at turning messy operational workflows into software people actually want to use.",
-    date: "February 4, 2026",
-    category: "Product",
-  },
-  {
-    slug: "ai-where-it-earns-its-place",
-    title: "AI Where It Earns Its Place",
-    excerpt:
-      "Not every workflow needs a model. Here is how we decide where intelligence belongs.",
-    date: "January 18, 2026",
-    category: "AI",
   },
 ] as const;
 
@@ -529,6 +450,11 @@ export const faqs = [
     answer:
       "After discovery we provide a scoped estimate with clear assumptions. If the work is better suited to a retainer or phased delivery, we recommend that instead of a single fixed number.",
   },
+  {
+    question: "How quickly will you respond to an enquiry?",
+    answer:
+      "We aim to reply within one business day during Monday–Friday, 9:00 AM–7:00 PM IST. Urgent requests can also go to the studio phone or email listed on the contact page.",
+  },
 ] as const;
 
 export const serviceOptions = [
@@ -563,7 +489,10 @@ export const footerColumns = [
   {
     title: "Services",
     links: [
-      { label: "Software Development", href: "/services#custom-software-development" },
+      {
+        label: "Software Development",
+        href: "/services#custom-software-development",
+      },
       { label: "Website Development", href: "/services#website-development" },
       { label: "Mobile Apps", href: "/services#mobile-app-development" },
       { label: "UI/UX", href: "/services#ui-ux-design" },
@@ -576,7 +505,10 @@ export const footerColumns = [
     links: [
       { label: "ERP", href: "/solutions#erp-solutions" },
       { label: "CRM", href: "/solutions#crm-solutions" },
-      { label: "Business Software", href: "/solutions#business-management-software" },
+      {
+        label: "Business Software",
+        href: "/solutions#business-management-software",
+      },
       { label: "Automation", href: "/solutions#automation-systems" },
       { label: "AI Solutions", href: "/solutions#ai-powered-applications" },
     ],

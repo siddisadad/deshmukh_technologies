@@ -22,8 +22,8 @@ export function Projects({
           <SectionHeading
             align="center"
             eyebrow="Selected work"
-            title="Featured Projects"
-            description="A look at the kinds of platforms we design, engineer, and support in production."
+            title="Selected work"
+            description="Representative solution designs that show how we approach product, engineering, and support. They are not published client case studies."
             className="mb-12 lg:mb-16"
           />
         </Reveal>
@@ -41,6 +41,9 @@ export function Projects({
               </div>
               <div className="p-6 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-600">
+                  Representative Solution
+                </p>
+                <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
                   {project.category}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
@@ -63,7 +66,7 @@ export function Projects({
                   href={`/projects/${project.slug}`}
                   className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy"
                 >
-                  View Case Study
+                  View solution
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>

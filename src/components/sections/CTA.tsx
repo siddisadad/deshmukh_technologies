@@ -16,15 +16,15 @@ export function CTA() {
           Have an Idea? Let&apos;s Build It Together.
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
-          Tell us about your project and our team will help you turn your idea
-          into a scalable digital solution.
+          Tell us about the problem, the users, and the outcome you need. We
+          will reply with next steps — typically within one business day.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button href="/contact" size="lg">
-            Start a Conversation
+            Start a Project
           </Button>
-          <Button href="/contact" variant="outline" size="lg">
-            Get Free Consultation
+          <Button href="/services" variant="outline" size="lg">
+            Explore Services
           </Button>
         </div>
         <p className="mt-6 text-sm text-white/45">

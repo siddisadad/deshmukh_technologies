@@ -8,15 +8,15 @@ export function Industries({ heading = true }: { heading?: boolean }) {
   return (
     <Section id="industries" tone="ice">
       {heading ? (
-      <Reveal>
-        <SectionHeading
-          align="center"
-          eyebrow="Where we work"
-          title="Technology Solutions Across Industries"
-          description="Domain-aware engineering for operators who need software that understands their environment."
-          className="mb-12 lg:mb-16"
-        />
-      </Reveal>
+        <Reveal>
+          <SectionHeading
+            align="center"
+            eyebrow="Where we work"
+            title="Technology Solutions Across Industries"
+            description="Domain-aware engineering for operators who need software that understands their environment."
+            className="mb-12 lg:mb-16"
+          />
+        </Reveal>
       ) : null}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {industries.map((industry, index) => (

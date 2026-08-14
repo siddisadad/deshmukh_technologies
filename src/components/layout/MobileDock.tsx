@@ -24,7 +24,7 @@ export function MobileDock() {
           href="/contact"
           className="inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white"
         >
-          Free Consultation
+          Consultation
           <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
