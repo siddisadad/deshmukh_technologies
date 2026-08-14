@@ -1,16 +1,21 @@
 export const company = {
   name: "Deshmukh Technologies",
+  legalName: "Deshmukh Technologies LLP",
   shortName: "Deshmukh",
+  founder: "Sadad Siddi",
   tagline: "Transforming Ideas Into Powerful Digital Solutions",
-  phone: "+1 (415) 555-0184",
-  email: "hello@deshmukh.tech",
-  address: "Floor 12, Pacific Innovation Hub, San Francisco, CA 94105",
-  hours: "Monday – Friday, 9:00 AM – 7:00 PM IST / PST",
+  url: "https://deshmukhtechnologies.com",
+  phone: "",
+  email: "admin@deshmukhtechnologies.com",
+  founderEmail: "siddisadadhusen@gmail.com",
+  address: "India · Remote-first studio",
+  hours: "Monday – Friday, 9:00 AM – 7:00 PM IST",
   socials: [
-    { name: "LinkedIn", href: "https://www.linkedin.com" },
-    { name: "X", href: "https://x.com" },
-    { name: "GitHub", href: "https://github.com" },
-    { name: "Dribbble", href: "https://dribbble.com" },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/in/sadad-siddi-58376b299",
+    },
+    { name: "GitHub", href: "https://github.com/siddisadad" },
   ],
 } as const;
 
@@ -404,10 +409,10 @@ export const testimonials = [
 
 export const team = [
   {
-    name: "Arjun Deshmukh",
-    role: "Managing Director",
-    bio: "Leads client strategy and makes sure every engagement stays tied to business outcomes.",
-    initials: "AD",
+    name: "Sadad Siddi",
+    role: "Founder & Managing Director",
+    bio: "Full-stack engineer leading client strategy and delivery. Builds scalable web and enterprise systems across Java, Spring Boot, React, and AWS.",
+    initials: "SS",
   },
   {
     name: "Elena Voss",

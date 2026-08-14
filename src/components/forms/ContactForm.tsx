@@ -127,7 +127,7 @@ export function ContactForm() {
             autoComplete="tel"
             value={values.phone}
             onChange={(event) => update("phone", event.target.value)}
-            placeholder="+1 415 555 0184"
+            placeholder="+91 98XXX XXXXX"
           />
         </Field>
         <Field label="Company Name" error={errors.company}>

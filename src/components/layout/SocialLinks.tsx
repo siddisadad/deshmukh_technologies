@@ -12,17 +12,6 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M14.7 10.3 22 2h-2.2l-6.3 7.2L8.4 2H2l7.7 11.1L2 22h2.2l6.8-7.7L15.6 22H22l-7.3-11.7Z"
-      />
-    </svg>
-  );
-}
-
 function GitHubIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -34,47 +23,35 @@ function GitHubIcon({ className }: { className?: string }) {
   );
 }
 
-function DribbbleIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path
-        d="M4.8 8.2c3.2 0 7.4-.4 11.6-3.2M6 18.4c2.4-3.6 5.1-6.4 9.8-8.1M14.7 4.4c1.3 3.2 2.1 7.4 1.8 12.2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
-}
-
-const items = [
-  { name: "LinkedIn", href: company.socials[0].href, icon: LinkedInIcon },
-  { name: "X", href: company.socials[1].href, icon: XIcon },
-  { name: "GitHub", href: company.socials[2].href, icon: GitHubIcon },
-  { name: "Dribbble", href: company.socials[3].href, icon: DribbbleIcon },
-];
+const icons = {
+  LinkedIn: LinkedInIcon,
+  GitHub: GitHubIcon,
+} as const;
 
 export function SocialLinks({ inverted = false }: { inverted?: boolean }) {
   return (
     <div className="flex gap-3">
-      {items.map(({ name, href, icon: Icon }) => (
-        <a
-          key={name}
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={name}
-          className={cn(
-            "grid h-11 w-11 place-items-center rounded-full border transition",
-            inverted
-              ? "border-white/10 text-white/70 hover:border-cyan/40 hover:text-cyan"
-              : "border-mist text-navy hover:border-cyan hover:text-navy-600",
-          )}
-        >
-          <Icon className="h-4 w-4" />
-        </a>
-      ))}
+      {company.socials.map(({ name, href }) => {
+        const Icon = icons[name as keyof typeof icons];
+        if (!Icon) return null;
+        return (
+          <a
+            key={name}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={name}
+            className={cn(
+              "grid h-11 w-11 place-items-center rounded-full border transition",
+              inverted
+                ? "border-white/10 text-white/70 hover:border-cyan/40 hover:text-cyan"
+                : "border-mist text-navy hover:border-cyan hover:text-navy-600",
+            )}
+          >
+            <Icon className="h-4 w-4" />
+          </a>
+        );
+      })}
     </div>
   );
 }

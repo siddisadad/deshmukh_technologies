@@ -17,7 +17,7 @@ export default function TeamPage() {
       <PageHero
         eyebrow="People"
         title="A compact team of senior practitioners."
-        description="These profiles are placeholders for the real team. Replace names, bios, and photographs when company assets are available."
+        description="Led by Sadad Siddi, with additional studio roles shown as placeholders until photographs and bios are added."
       />
       <Section tone="white">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

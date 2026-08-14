@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { company } from "@/lib/data";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,7 +24,7 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://deshmukh.tech"),
+  metadataBase: new URL(company.url),
   icons: {
     icon: "/favicon.svg",
   },
@@ -46,10 +47,10 @@ export const metadata: Metadata = {
     title: "Deshmukh Technologies",
     description:
       "Transforming ideas into powerful digital solutions for startups, growing companies, and enterprises.",
-    url: "https://deshmukh.tech",
+    url: company.url,
     siteName: "Deshmukh Technologies",
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
@@ -66,19 +67,20 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Deshmukh Technologies",
-  url: "https://deshmukh.tech",
+  name: company.name,
+  legalName: company.legalName,
+  url: company.url,
+  email: company.email,
+  founder: {
+    "@type": "Person",
+    name: company.founder,
+    email: company.founderEmail,
+  },
   description:
     "A technology studio providing software development, websites, mobile apps, cloud, automation, and digital transformation services.",
-  email: "hello@deshmukh.tech",
-  telephone: "+1-415-555-0184",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Floor 12, Pacific Innovation Hub",
-    addressLocality: "San Francisco",
-    addressRegion: "CA",
-    postalCode: "94105",
-    addressCountry: "US",
+    addressCountry: "IN",
   },
 };
 

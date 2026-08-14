@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { company } from "@/lib/data";
+
 const routes = [
   "",
   "/about",
@@ -18,7 +20,7 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `https://deshmukh.tech${route}`,
+    url: `${company.url}${route}`,
     lastModified: new Date("2026-08-14"),
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.7,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
+import { company } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -30,8 +31,9 @@ export default function PrivacyPage() {
           </p>
           <p>
             This site may use essential cookies or analytics to understand
-            aggregate traffic. You can contact us at hello@deshmukh.tech to
-            request an update or deletion of enquiry records we hold.
+            aggregate traffic. You can contact us at {company.email} or{" "}
+            {company.founderEmail} to request an update or deletion of enquiry
+            records we hold.
           </p>
         </div>
       </Section>
