@@ -7,7 +7,7 @@ import { formatPhoneHref } from "@/lib/utils";
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white">
+    <footer className="bg-navy pb-24 text-white xl:pb-0">
       <Container className="py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))]">
           <div className="max-w-sm">

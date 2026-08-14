@@ -43,7 +43,7 @@ export function Header() {
           : "border-b border-navy/10 bg-white/90 shadow-[0_10px_40px_-24px_rgba(6,16,31,0.35)] backdrop-blur-xl",
       )}
     >
-      <Container className="flex h-[72px] items-center justify-between gap-6 lg:h-20">
+      <Container className="flex h-[72px] items-center justify-between gap-4 xl:h-20">
         <Link
           href="/"
           aria-label="Deshmukh Technologies home"
@@ -53,7 +53,7 @@ export function Header() {
           <Logo inverted={inverted} />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {navLinks.map((link) => {
             const active =
               link.href === "/"
@@ -80,7 +80,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden xl:block">
           <Button
             href="/contact"
             size="sm"
@@ -95,7 +95,7 @@ export function Header() {
         <button
           type="button"
           className={cn(
-            "inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden",
+            "inline-flex h-11 w-11 items-center justify-center rounded-full xl:hidden",
             inverted ? "text-white" : "text-navy",
           )}
           aria-expanded={open}
@@ -110,7 +110,7 @@ export function Header() {
       <div
         id="mobile-nav"
         className={cn(
-          "overflow-hidden border-t border-white/10 transition-[max-height,opacity] duration-300 lg:hidden",
+          "overflow-hidden border-t border-white/10 transition-[max-height,opacity] duration-300 xl:hidden",
           open ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0",
           inverted ? "bg-navy-800/95 backdrop-blur-xl" : "bg-white",
         )}

@@ -17,7 +17,7 @@ export default function IndustriesPage() {
         title="Technology Solutions Across Industries"
         description="The same engineering discipline, applied with an understanding of the operating realities in your sector."
       />
-      <Industries />
+      <Industries heading={false} />
       <CTA />
     </>
   );

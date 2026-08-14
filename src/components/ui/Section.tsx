@@ -21,7 +21,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("relative overflow-x-clip py-20 sm:py-24 lg:py-28", tones[tone], className)}
+      className={cn("relative py-20 sm:py-24 lg:py-28", tones[tone], className)}
     >
       <Container>{children}</Container>
     </section>

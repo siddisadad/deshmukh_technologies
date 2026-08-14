@@ -1,9 +1,12 @@
-import { validateContactForm, type ContactFormValues } from "@/lib/validations";
+import {
+  normalizeContactForm,
+  validateContactForm,
+} from "@/lib/validations";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as ContactFormValues;
+    const body = normalizeContactForm(await request.json());
     const errors = validateContactForm(body);
 
     if (Object.keys(errors).length > 0) {

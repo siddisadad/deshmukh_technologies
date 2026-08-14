@@ -17,7 +17,7 @@ export default function SolutionsPage() {
         title="Solutions Built Around Your Business"
         description="We do not drop a generic product into your company. Each solution is shaped around the processes, people, and data that already matter."
       />
-      <Solutions />
+      <Solutions heading={false} />
       <CTA />
     </>
   );

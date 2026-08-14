@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { formatPhoneE164 } from "@/lib/utils";
 import { company } from "@/lib/data";
 import "./globals.css";
 
@@ -73,7 +74,7 @@ const jsonLd = {
   legalName: company.legalName,
   url: company.url,
   email: company.email,
-  telephone: company.phone,
+  telephone: formatPhoneE164(company.phone),
   founder: {
     "@type": "Person",
     name: company.founder,
@@ -95,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} h-full`}>
+    <html lang="en-IN" className={`${inter.variable} ${outfit.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <script
           type="application/ld+json"
@@ -106,7 +107,7 @@ export default function RootLayout({
         </a>
         <Header />
         <ScrollProgress />
-        <main id="main" className="flex-1 pb-20 lg:pb-0">
+        <main id="main" className="flex-1 pb-20 xl:pb-0">
           {children}
         </main>
         <Footer />

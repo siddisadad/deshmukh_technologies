@@ -18,7 +18,7 @@ export default function AboutPage() {
         title="A technology partner built for long-term product work."
         description="We combine product thinking, careful engineering, and clear communication to help organizations modernize how they operate and serve customers."
       />
-      <About />
+      <About overlapHero={false} />
       <Process />
       <CTA />
     </>

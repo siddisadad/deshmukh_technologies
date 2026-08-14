@@ -6,10 +6,16 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TeamGraphic } from "@/components/visuals/TeamGraphic";
 import { aboutHighlights, company, stats } from "@/lib/data";
 
-export function About() {
+export function About({ overlapHero = true }: { overlapHero?: boolean }) {
   return (
     <Section id="about" tone="white">
-      <div className="-mt-16 mb-14 grid grid-cols-2 gap-3 lg:-mt-24 lg:grid-cols-4 lg:gap-4">
+      <div
+        className={
+          overlapHero
+            ? "-mt-16 mb-14 grid grid-cols-2 gap-3 lg:-mt-24 lg:grid-cols-4 lg:gap-4"
+            : "mb-14 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
+        }
+      >
         {stats.map((stat, index) => (
           <Reveal key={stat.label} delay={index * 80}>
             <div className="rounded-3xl border border-white/70 bg-white px-5 py-6 text-center shadow-[0_20px_50px_-28px_rgba(6,16,31,0.45)]">
