@@ -39,7 +39,11 @@ export function compactUtm(params: UtmParams): UtmParams {
 export function persistUtm(params: UtmParams) {
   if (typeof window === "undefined") return;
   if (!params.utmSource && !params.utmMedium && !params.utmCampaign) return;
-  sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(params));
+  try {
+    sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(params));
+  } catch {
+    // Private mode, disabled storage, or quota — analytics must not break the page.
+  }
 }
 
 export function getStoredUtm(): UtmParams {

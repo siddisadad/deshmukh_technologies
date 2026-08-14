@@ -13,4 +13,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Dependency review
+        continue-on-error: true
         uses: actions/dependency-review-action@v4
+      - name: Enablement note
+        run: |
+          echo "This check is non-blocking until GitHub Dependency graph is enabled at"
+          echo "https://github.com/${{ github.repository }}/settings/security_analysis"
+          echo "CI already runs npm audit --audit-level=high as the hard dependency gate."

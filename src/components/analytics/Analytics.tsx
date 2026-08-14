@@ -16,7 +16,9 @@ export function Analytics() {
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
-      const target = (event.target as HTMLElement | null)?.closest(TRACKABLE);
+      const origin = event.target;
+      if (!(origin instanceof Element)) return;
+      const target = origin.closest(TRACKABLE);
       if (!(target instanceof HTMLElement)) return;
 
       const explicit = target.getAttribute("data-analytics");

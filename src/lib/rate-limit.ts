@@ -4,6 +4,7 @@ type Bucket = {
 };
 
 const buckets = new Map<string, Bucket>();
+const MAX_BUCKETS = 500;
 
 export type RateLimitResult = {
   ok: boolean;
@@ -11,12 +12,31 @@ export type RateLimitResult = {
   retryAfterSeconds: number;
 };
 
+function prune(now: number) {
+  if (buckets.size < MAX_BUCKETS) return;
+
+  for (const [key, bucket] of buckets) {
+    if (bucket.resetAt <= now) buckets.delete(key);
+  }
+
+  if (buckets.size < MAX_BUCKETS) return;
+
+  const overflow = buckets.size - Math.floor(MAX_BUCKETS * 0.75);
+  let removed = 0;
+  for (const [key] of buckets) {
+    buckets.delete(key);
+    removed += 1;
+    if (removed >= overflow) break;
+  }
+}
+
 export function rateLimit(
   key: string,
   limit = 5,
   windowMs = 15 * 60 * 1000,
 ): RateLimitResult {
   const now = Date.now();
+  prune(now);
   const existing = buckets.get(key);
 
   if (!existing || existing.resetAt <= now) {
@@ -45,4 +65,8 @@ export function rateLimit(
 
 export function resetRateLimitForTests() {
   buckets.clear();
+}
+
+export function rateLimitSizeForTests() {
+  return buckets.size;
 }

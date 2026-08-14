@@ -65,16 +65,15 @@ describe("POST /api/contact", () => {
     expect(memoryList()).toHaveLength(0);
   });
 
-  it("rejects oversized payloads", async () => {
+  it("rejects oversized UTF-8 bodies even without Content-Length", async () => {
     const response = await POST(
       new Request("http://localhost/api/contact", {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          "content-length": "90000",
-          "x-forwarded-for": "203.0.113.12",
+          "x-forwarded-for": "203.0.113.13",
         },
-        body: "{}",
+        body: JSON.stringify({ description: "é".repeat(40_000) }),
       }),
     );
     expect(response.status).toBe(413);
