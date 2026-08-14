@@ -80,6 +80,8 @@ const jsonLd = {
     "A technology studio providing software development, websites, mobile apps, cloud, automation, and digital transformation services.",
   address: {
     "@type": "PostalAddress",
+    addressLocality: "Degloor",
+    addressRegion: "Maharashtra",
     addressCountry: "IN",
   },
 };

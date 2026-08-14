@@ -8,7 +8,7 @@ export const company = {
   phone: "",
   email: "admin@deshmukhtechnologies.com",
   founderEmail: "siddisadadhusen@gmail.com",
-  address: "India · Remote-first studio",
+  address: "India · Degloor",
   hours: "Monday – Friday, 9:00 AM – 7:00 PM IST",
   socials: [
     {
