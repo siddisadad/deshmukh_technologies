@@ -32,15 +32,24 @@ function createPool(): Pool {
     throw new LeadStoreError("DATABASE_URL is not configured.");
   }
 
-  const isLocal =
-    connectionString.includes("localhost") ||
-    connectionString.includes("127.0.0.1");
-
   return new Pool({
     connectionString,
     max: 5,
-    ssl: isLocal ? false : { rejectUnauthorized: false },
+    ssl: postgresSsl(connectionString),
   });
+}
+
+export function postgresSsl(connectionString: string) {
+  const isLocal =
+    connectionString.includes("localhost") ||
+    connectionString.includes("127.0.0.1");
+  const mode = (process.env.DATABASE_SSL || (isLocal ? "disable" : "verify"))
+    .trim()
+    .toLowerCase();
+
+  if (mode === "disable") return false;
+  if (mode === "noverify") return { rejectUnauthorized: false };
+  return { rejectUnauthorized: true };
 }
 
 function getPool(): Pool {

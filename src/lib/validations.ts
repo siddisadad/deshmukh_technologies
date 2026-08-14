@@ -88,9 +88,14 @@ export const contactRequestSchema = contactFormSchema.extend({
   utmCampaign: z.string().trim().max(200).optional(),
 });
 
-export function normalizeContactForm(input: unknown): Record<string, unknown> {
+export function normalizeContactForm(input: unknown): ContactRequest {
   const source = input && typeof input === "object" ? input : {};
   const record = source as Record<string, unknown>;
+  const formStartedAt =
+    typeof record.formStartedAt === "number"
+      ? record.formStartedAt
+      : Number(record.formStartedAt) || undefined;
+
   return {
     fullName: text(record.fullName),
     email: text(record.email),
@@ -100,10 +105,7 @@ export function normalizeContactForm(input: unknown): Record<string, unknown> {
     budget: text(record.budget),
     description: text(record.description),
     website: text(record.website),
-    formStartedAt:
-      typeof record.formStartedAt === "number"
-        ? record.formStartedAt
-        : Number(record.formStartedAt) || undefined,
+    formStartedAt: Number.isFinite(formStartedAt) ? formStartedAt : undefined,
     source: text(record.source) || "website",
     landingPage: text(record.landingPage) || "/",
     utmSource: text(record.utmSource) || undefined,

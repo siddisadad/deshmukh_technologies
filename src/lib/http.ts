@@ -14,3 +14,7 @@ export function getClientIp(request: Request): string {
 export function jsonError(message: string, status: number, extra?: object) {
   return Response.json({ message, ...extra }, { status });
 }
+
+export function utf8ByteLength(value: string): number {
+  return new TextEncoder().encode(value).length;
+}

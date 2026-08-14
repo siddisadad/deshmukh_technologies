@@ -45,6 +45,7 @@ See `.env.example`. Server-only values must not use the `NEXT_PUBLIC_` prefix.
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL (development / staging / production) |
 | `DATABASE_URL` | PostgreSQL connection for leads (required in production) |
+| `DATABASE_SSL` | `verify` (default remote), `noverify`, or `disable` |
 | `EMAIL_API_KEY` | Resend API key |
 | `CONTACT_NOTIFICATION_EMAIL` | Inbox for new enquiries |
 | `EMAIL_FROM` | Optional verified From address |
@@ -57,4 +58,4 @@ Apply `scripts/schema.sql` in PostgreSQL/Supabase, or let the contact API create
 - Configure `DATABASE_URL` and email secrets in the host (Vercel, etc.). Without a database, production enquiries return HTTP 503 and ask the visitor to email or call.
 - Canonical domain is controlled only by `NEXT_PUBLIC_SITE_URL`.
 - GitHub Actions runs lint, types, tests, Playwright, `npm audit`, and a production build on every pull request.
-- Dependabot and CodeQL workflows are included. Enable GitHub secret scanning and branch protection in the repository settings.
+- Dependabot and CodeQL workflows are included. Enable GitHub secret scanning, Dependency graph, and branch protection in the repository settings. Dependency review is non-blocking until Dependency graph is turned on.

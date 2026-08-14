@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendLeadEmails } from "@/lib/email";
-import { getClientIp } from "@/lib/http";
+import { getClientIp, utf8ByteLength } from "@/lib/http";
 import { saveLead } from "@/lib/leads/store";
 import { LeadStoreError } from "@/lib/leads/types";
 import { logger } from "@/lib/logger";
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (raw.length > MAX_CONTACT_BODY_BYTES) {
+  if (utf8ByteLength(raw) > MAX_CONTACT_BODY_BYTES) {
     return tooLarge();
   }
 
