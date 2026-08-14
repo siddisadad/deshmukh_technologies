@@ -36,6 +36,7 @@ export function Projects({
                 <ProjectVisual
                   accent={project.accent}
                   title={project.title}
+                  visual={project.visual}
                 />
               </div>
               <div className="p-6 sm:p-8">

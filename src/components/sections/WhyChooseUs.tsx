@@ -17,7 +17,7 @@ export function WhyChooseUs() {
           <SectionHeading
             eyebrow="Why partner with us"
             title="Why Businesses Choose Deshmukh Technologies"
-            description="We stay close to the problem, communicate clearly, and build systems that remain valuable after the first release."
+            description="A founder-led studio in Degloor that stays close to the problem, communicates clearly, and builds systems that remain valuable after the first release."
           />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {whyChoose.map((item) => (

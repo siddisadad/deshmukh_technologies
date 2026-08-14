@@ -23,6 +23,12 @@ export function SectionHeading({
         className,
       )}
     >
+      <span
+        className={cn(
+          "mb-4 block h-1 w-10 rounded-full bg-cyan",
+          align === "center" && "mx-auto",
+        )}
+      />
       {eyebrow ? (
         <p
           className={cn(

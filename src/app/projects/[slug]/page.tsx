@@ -38,7 +38,11 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       />
       <Section tone="white">
         <div className="overflow-hidden rounded-[2rem] border border-mist">
-          <ProjectVisual accent={project.accent} title={project.title} />
+          <ProjectVisual
+            accent={project.accent}
+            title={project.title}
+            visual={project.visual}
+          />
         </div>
         <div className="mt-12 grid gap-10 lg:grid-cols-3">
           <article className="lg:col-span-2">

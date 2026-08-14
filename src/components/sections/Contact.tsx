@@ -77,6 +77,14 @@ export function Contact({ showHeading = true }: { showHeading?: boolean }) {
               <div>
                 <p className="text-sm font-medium text-muted">Office Address</p>
                 <p className="font-semibold text-ink">{company.address}</p>
+                <a
+                  href={company.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 inline-block text-sm font-medium text-navy-600 hover:text-navy"
+                >
+                  View Degloor on Google Maps
+                </a>
               </div>
             </li>
             <li className="flex gap-4">

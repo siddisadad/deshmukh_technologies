@@ -195,6 +195,44 @@ h4,
   border-color: rgba(34, 211, 238, 0.35);
 }
 
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+.animate-scan {
+  animation: scan 7s ease-in-out infinite;
+}
+
+.icon-glow {
+  box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.group:hover .icon-glow {
+  box-shadow: 0 10px 28px -10px rgba(34, 211, 238, 0.65);
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -205,7 +243,8 @@ h4,
   .animate-float-b,
   .animate-orbit,
   .animate-marquee,
-  .animate-pulse-ring {
+  .animate-pulse-ring,
+  .animate-scan {
     animation: none;
   }
 

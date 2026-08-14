@@ -8,7 +8,8 @@ export const company = {
   phone: "",
   email: "admin@deshmukhtechnologies.com",
   founderEmail: "siddisadadhusen@gmail.com",
-  address: "India · Degloor",
+  address: "Degloor, Nanded, Maharashtra, India",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Degloor%20Nanded%20Maharashtra%20India",
   hours: "Monday – Friday, 9:00 AM – 7:00 PM IST",
   socials: [
     {
@@ -317,6 +318,7 @@ export const projects = [
       "Operations cycle time dropped, reporting became automatic, and managers gained a trusted daily picture of the business.",
     technologies: ["Next.js", "Node.js", "PostgreSQL", "AWS"],
     accent: "cyan",
+    visual: "dashboard",
   },
   {
     slug: "ecommerce-platform",
@@ -332,6 +334,7 @@ export const projects = [
       "Faster pages, a streamlined checkout, and infrastructure that stays stable during campaign peaks.",
     technologies: ["React", "Node.js", "MongoDB", "Stripe", "Docker"],
     accent: "blue",
+    visual: "commerce",
   },
   {
     slug: "healthcare-management-system",
@@ -347,6 +350,7 @@ export const projects = [
       "Patients book in minutes, clinicians see complete histories, and administrators track utilization in real time.",
     technologies: ["React", "Java", "Spring Boot", "PostgreSQL", "Azure"],
     accent: "teal",
+    visual: "health",
   },
   {
     slug: "manufacturing-erp",
@@ -362,6 +366,7 @@ export const projects = [
       "Live inventory accuracy, clearer production sequencing, and reports that finance and operations both trust.",
     technologies: ["Java", "Spring Boot", "MySQL", "React", "Docker"],
     accent: "indigo",
+    visual: "erp",
   },
   {
     slug: "ai-customer-support-platform",
@@ -377,6 +382,7 @@ export const projects = [
       "First-response times improved dramatically while agents focused on the conversations that need a human.",
     technologies: ["Python", "React", "Node.js", "PostgreSQL", "AWS"],
     accent: "violet",
+    visual: "ai",
   },
 ] as const;
 
@@ -536,11 +542,11 @@ export const serviceOptions = [
 ] as const;
 
 export const budgetOptions = [
-  "Under $10,000",
-  "$10,000 – $25,000",
-  "$25,000 – $75,000",
-  "$75,000 – $150,000",
-  "$150,000+",
+  "Under ₹2 Lakh",
+  "₹2 Lakh – ₹5 Lakh",
+  "₹5 Lakh – ₹15 Lakh",
+  "₹15 Lakh – ₹30 Lakh",
+  "₹30 Lakh+",
   "Not sure yet",
 ] as const;
 

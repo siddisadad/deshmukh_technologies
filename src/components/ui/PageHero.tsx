@@ -10,10 +10,11 @@ export function PageHero({
   description: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
+    <section className="grain relative overflow-hidden bg-navy pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
       <div className="hero-glow pointer-events-none absolute inset-0 opacity-80" />
       <div className="grid-overlay pointer-events-none absolute inset-0" />
       <Container className="relative">
+        <span className="mb-4 block h-1 w-10 rounded-full bg-cyan" />
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan">
           {eyebrow}
         </p>

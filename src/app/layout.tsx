@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileDock } from "@/components/layout/MobileDock";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { company } from "@/lib/data";
 import "./globals.css";
 
@@ -102,10 +104,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1">
+        <ScrollProgress />
+        <main id="main" className="flex-1 pb-20 lg:pb-0">
           {children}
         </main>
         <Footer />
+        <MobileDock />
       </body>
     </html>
   );

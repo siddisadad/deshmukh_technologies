@@ -44,7 +44,7 @@ export function Button({
   ariaLabel,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-200",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
     "disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     sizes[size],

@@ -22,7 +22,7 @@ export function Process() {
         />
         {processSteps.map((step, index) => (
           <Reveal key={step.number} delay={index * 90}>
-            <li className="relative rounded-[1.6rem] border border-mist bg-ice p-6">
+            <li className="card-hover relative rounded-[1.6rem] border border-mist bg-ice p-6">
               <span className="relative mb-5 inline-flex h-14 w-14 items-center justify-center">
                 <span className="animate-pulse-ring absolute inset-0 rounded-full bg-cyan/30" />
                 <span className="relative grid h-12 w-12 place-items-center rounded-full bg-navy font-display text-sm font-semibold text-cyan">

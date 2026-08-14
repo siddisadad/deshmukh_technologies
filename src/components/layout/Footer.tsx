@@ -19,6 +19,7 @@ export function Footer() {
             <p className="mt-4 text-sm text-white/55">
               Founded by {company.founder}
             </p>
+            <p className="mt-1 text-sm text-white/45">{company.address}</p>
             <div className="mt-6">
               <SocialLinks inverted />
             </div>

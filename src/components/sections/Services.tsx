@@ -22,7 +22,7 @@ export function Services() {
         {services.map((service, index) => (
           <Reveal key={service.slug} delay={index * 70}>
             <article className="card-hover group h-full rounded-[1.6rem] border border-mist bg-white p-7 shadow-[0_16px_40px_-32px_rgba(6,16,31,0.45)]">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy text-cyan">
+              <span className="icon-glow grid h-12 w-12 place-items-center rounded-2xl bg-navy text-cyan">
                 <Icon name={service.icon} className="h-5 w-5" />
               </span>
               <h3 className="mt-6 font-display text-xl font-semibold text-ink">

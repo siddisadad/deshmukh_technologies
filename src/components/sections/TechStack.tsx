@@ -6,8 +6,9 @@ function Track({ suffix }: { suffix: string }) {
       {technologies.map((tech) => (
         <span
           key={`${tech}-${suffix}`}
-          className="inline-flex h-14 items-center rounded-full border border-mist bg-white px-6 text-sm font-semibold text-navy shadow-sm"
+          className="inline-flex h-14 items-center gap-2 rounded-full border border-mist bg-white px-6 text-sm font-semibold text-navy shadow-sm"
         >
+          <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
           {tech}
         </span>
       ))}

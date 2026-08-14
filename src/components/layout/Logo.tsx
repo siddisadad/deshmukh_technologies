@@ -12,7 +12,7 @@ export function Logo({
       <span
         className={cn(
           "relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl",
-          inverted ? "bg-white/10" : "bg-navy",
+          inverted ? "bg-white/10 ring-1 ring-cyan/30" : "bg-navy",
         )}
         aria-hidden="true"
       >
