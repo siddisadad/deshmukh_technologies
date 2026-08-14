@@ -8,7 +8,6 @@ import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { Solutions } from "@/components/sections/Solutions";
 import { TechStack } from "@/components/sections/TechStack";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 
 export default function HomePage() {
@@ -23,7 +22,6 @@ export default function HomePage() {
       <TechStack />
       <Process />
       <Projects />
-      <Testimonials />
       <CTA />
       <Contact />
     </>

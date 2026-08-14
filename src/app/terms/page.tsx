@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description: "Website terms and conditions for Deshmukh Technologies.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -13,7 +15,11 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms & Conditions"
-        description="These placeholder terms govern use of this website. Replace them with reviewed legal copy before launch."
+        description="These terms govern use of this website. Have them reviewed before treating them as a complete legal agreement."
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Terms", path: "/terms" },
+        ]}
       />
       <Section tone="white">
         <div className="mx-auto max-w-3xl space-y-6 text-sm leading-7 text-muted">
@@ -24,9 +30,9 @@ export default function TermsPage() {
             signed.
           </p>
           <p>
-            Project examples, statistics, testimonials, and team profiles on
-            this site include original placeholder material that can be
-            replaced with live client and company assets.
+            Project pages are labelled as representative solutions. They
+            illustrate how we approach a class of work and are not published
+            results for named clients.
           </p>
           <p>
             All original design, copy, and code on this site are owned by

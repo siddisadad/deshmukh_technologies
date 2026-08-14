@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
+import { Analytics } from "@/components/analytics/Analytics";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { formatPhoneE164 } from "@/lib/utils";
 import { company } from "@/lib/data";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -26,17 +29,20 @@ export const viewport = {
   initialScale: 1,
 };
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(company.url),
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: "/favicon.svg",
+    apple: "/apple-icon",
   },
   title: {
     default: "Deshmukh Technologies | Digital Solutions Studio",
     template: "%s | Deshmukh Technologies",
   },
   description:
-    "Deshmukh Technologies builds scalable software, modern websites, mobile applications, cloud platforms, and intelligent digital solutions for growing businesses.",
+    "Deshmukh Technologies builds software, modern websites, mobile applications, cloud platforms, and intelligent digital solutions for growing businesses.",
   keywords: [
     "software development",
     "website development",
@@ -45,12 +51,16 @@ export const metadata: Metadata = {
     "UI/UX design",
     "digital transformation",
     "Deshmukh Technologies",
+    "Degloor",
   ],
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     title: "Deshmukh Technologies",
     description:
       "Transforming ideas into powerful digital solutions for startups, growing companies, and enterprises.",
-    url: company.url,
+    url: siteUrl,
     siteName: "Deshmukh Technologies",
     type: "website",
     locale: "en_IN",
@@ -65,29 +75,8 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: company.name,
-  legalName: company.legalName,
-  url: company.url,
-  email: company.email,
-  telephone: formatPhoneE164(company.phone),
-  founder: {
-    "@type": "Person",
-    name: company.founder,
-    email: company.founderEmail,
-  },
-  description:
-    "A technology studio providing software development, websites, mobile apps, cloud, automation, and digital transformation services.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Degloor",
-    addressRegion: "Maharashtra",
-    addressCountry: "IN",
-  },
+  authors: [{ name: company.founder }],
+  creator: company.legalName,
 };
 
 export default function RootLayout({
@@ -96,12 +85,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${outfit.variable} h-full`}>
+    <html
+      lang="en-IN"
+      className={`${inter.variable} ${outfit.variable} h-full`}
+    >
       <body className="flex min-h-full flex-col antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -112,6 +102,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileDock />
+        <Analytics />
       </body>
     </html>
   );

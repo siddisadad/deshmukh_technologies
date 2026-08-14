@@ -22,6 +22,12 @@ export function Footer() {
             </p>
             <p className="mt-1 text-sm text-white/45">{company.address}</p>
             <a
+              href={`mailto:${company.email}`}
+              className="mt-1 block text-sm text-white/45 hover:text-cyan"
+            >
+              {company.email}
+            </a>
+            <a
               href={formatPhoneHref(company.phone)}
               className="mt-1 block text-sm text-white/45 hover:text-cyan"
             >

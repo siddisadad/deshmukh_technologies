@@ -11,10 +11,13 @@ export default function NotFound() {
       </h1>
       <p className="mt-4 max-w-md text-white/70">
         The link may be outdated, or the page may have moved. Head back to the
-        homepage and continue from there.
+        homepage or start a project conversation.
       </p>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button href="/">Return home</Button>
+        <Button href="/contact" variant="outline">
+          Start a Project
+        </Button>
       </div>
     </section>
   );

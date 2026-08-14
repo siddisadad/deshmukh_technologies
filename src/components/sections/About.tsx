@@ -1,10 +1,9 @@
 import { Check } from "lucide-react";
-import { Counter } from "@/components/animations/Counter";
 import { Reveal } from "@/components/animations/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TeamGraphic } from "@/components/visuals/TeamGraphic";
-import { aboutHighlights, company, stats } from "@/lib/data";
+import { aboutHighlights, capabilities, company } from "@/lib/data";
 
 export function About({ overlapHero = true }: { overlapHero?: boolean }) {
   return (
@@ -16,13 +15,15 @@ export function About({ overlapHero = true }: { overlapHero?: boolean }) {
             : "mb-14 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
         }
       >
-        {stats.map((stat, index) => (
-          <Reveal key={stat.label} delay={index * 80}>
-            <div className="rounded-3xl border border-white/70 bg-white px-5 py-6 text-center shadow-[0_20px_50px_-28px_rgba(6,16,31,0.45)]">
-              <p className="font-display text-3xl font-semibold text-navy sm:text-4xl">
-                <Counter value={stat.value} suffix={stat.suffix} />
+        {capabilities.map((item, index) => (
+          <Reveal key={item.title} delay={index * 80}>
+            <div className="rounded-3xl border border-white/70 bg-white px-5 py-6 shadow-[0_20px_50px_-28px_rgba(6,16,31,0.45)]">
+              <p className="font-display text-xl font-semibold text-navy sm:text-2xl">
+                {item.title}
               </p>
-              <p className="mt-2 text-sm text-muted">{stat.label}</p>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                {item.description}
+              </p>
             </div>
           </Reveal>
         ))}

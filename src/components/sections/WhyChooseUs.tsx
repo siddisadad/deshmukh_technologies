@@ -21,7 +21,10 @@ export function WhyChooseUs() {
           />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {whyChoose.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-ink">
+              <li
+                key={item}
+                className="flex items-start gap-3 text-sm text-ink"
+              >
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan text-navy">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
@@ -31,7 +34,7 @@ export function WhyChooseUs() {
           </ul>
           <div className="mt-8">
             <Button href="/contact" variant="light" size="lg">
-              Let&apos;s Build Something Great
+              Start a Project
             </Button>
           </div>
         </Reveal>

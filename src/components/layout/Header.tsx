@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { trackEvent } from "@/lib/analytics";
 import { navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,8 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const isHome = pathname === "/";
   const inverted = isHome && !scrolled && !open;
 
@@ -32,6 +35,22 @@ export function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    firstLinkRef.current?.focus();
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
@@ -53,12 +72,16 @@ export function Header() {
           <Logo inverted={inverted} />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-0.5 xl:flex"
+          aria-label="Primary"
+        >
           {navLinks.map((link) => {
             const active =
               link.href === "/"
                 ? pathname === "/"
-                : pathname === link.href || pathname.startsWith(`${link.href}/`);
+                : pathname === link.href ||
+                  pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}
@@ -86,13 +109,15 @@ export function Header() {
             size="sm"
             variant={inverted ? "primary" : "light"}
             className="px-5"
+            onClick={() => trackEvent("cta_click", { location: "header" })}
           >
-            Get a Free Consultation
+            Start a Project
             <ArrowUpRight className="h-4 w-4" />
           </Button>
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className={cn(
             "inline-flex h-11 w-11 items-center justify-center rounded-full xl:hidden",
@@ -110,20 +135,23 @@ export function Header() {
       <div
         id="mobile-nav"
         className={cn(
-          "overflow-hidden border-t border-white/10 transition-[max-height,opacity] duration-300 xl:hidden",
+          "overflow-hidden border-t border-white/10 transition-[max-height,opacity] duration-300 xl:hidden motion-reduce:transition-none",
           open ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0",
           inverted ? "bg-navy-800/95 backdrop-blur-xl" : "bg-white",
         )}
       >
         <nav className="flex flex-col gap-1 px-5 py-4" aria-label="Mobile">
-          {navLinks.map((link) => (
+          {navLinks.map((link, index) => (
             <Link
               key={link.href}
+              ref={index === 0 ? firstLinkRef : undefined}
               href={link.href}
               onClick={() => setOpen(false)}
               className={cn(
                 "rounded-xl px-4 py-3 text-base font-medium",
-                inverted ? "text-white hover:bg-white/5" : "text-navy hover:bg-ice",
+                inverted
+                  ? "text-white hover:bg-white/5"
+                  : "text-navy hover:bg-ice",
               )}
             >
               {link.label}
@@ -133,9 +161,12 @@ export function Header() {
             href="/contact"
             className="mt-3 w-full"
             variant="primary"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              setOpen(false);
+              trackEvent("cta_click", { location: "mobile_nav" });
+            }}
           >
-            Get a Free Consultation
+            Start a Project
           </Button>
         </nav>
       </div>

@@ -1,24 +1,40 @@
 import type { Metadata } from "next";
 import { CTA } from "@/components/sections/CTA";
 import { Reveal } from "@/components/animations/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { services } from "@/lib/data";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Custom software, websites, mobile apps, UI/UX, cloud, DevOps, and AI automation from Deshmukh Technologies.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={serviceJsonLd(
+          services.map((service) => ({
+            name: service.title,
+            description: service.description,
+            path: `/services#${service.slug}`,
+          })),
+        )}
+      />
       <PageHero
         eyebrow="Services"
         title="Our Technology Services"
-        description="End-to-end digital capabilities, delivered by a team that stays accountable from first sketch to production support."
+        description="End-to-end digital capabilities, delivered with accountability from first sketch to production support."
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
       />
       <Section tone="white">
         <div className="grid gap-6">

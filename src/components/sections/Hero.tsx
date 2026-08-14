@@ -41,11 +41,11 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/contact" size="lg">
-              Start Your Project
+              Start a Project
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button href="/services" variant="outline" size="lg">
-              Explore Our Services
+              Explore Services
             </Button>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
